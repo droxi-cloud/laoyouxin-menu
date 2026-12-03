@@ -195,10 +195,15 @@
       font-weight: 650;
       line-height: 1.4;
     }
+    .item-name.translated {
+      font-size: 18px;
+      font-weight: 600;
+      line-height: 1.35;
+    }
     .item-translation {
       margin: 2px 0 0;
       color: var(--muted);
-      font-size: 12px;
+      font-size: 13px;
       line-height: 1.4;
     }
     .prices {
@@ -439,9 +444,10 @@
           .forEach((item) => {
             const row = createElement("li", category.hasSizes ? "menu-item sized" : "menu-item");
             const copy = createElement("div", "item-copy");
-            copy.append(createElement("strong", "item-name", item.names[0]));
-            if (language !== 0 && item.names[language]) {
-              copy.append(createElement("p", "item-translation", item.names[language]));
+            const translated = language !== 0 && item.names[language];
+            copy.append(createElement("strong", translated ? "item-name translated" : "item-name", translated || item.names[0]));
+            if (translated) {
+              copy.append(createElement("p", "item-translation", item.names[0]));
             }
             row.append(copy);
             if (category.hasSizes) {
