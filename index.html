@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#faf6ee">
+  <title>北投老又新牛肉麵 Menu</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #faf6ee;
+      --fg: #2b2118;
+      --muted: #6b5b48;
+      --accent: #b5452b;
+      --line: #cfc4b0;
+      --surface: #fffaf2;
+      --focus: #7f2c1c;
+      --font: "Noto Sans TC", "Noto Sans JP", "Noto Sans KR", "PingFang TC", "Hiragino Sans", "Malgun Gothic", system-ui, sans-serif;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        color-scheme: dark;
+        --bg: #1f1a16;
+        --fg: #f1e9dc;
+        --muted: #b8a88f;
+        --accent: #e0785c;
+        --line: #4a4036;
+        --surface: #29221c;
+        --focus: #f2a08b;
+      }
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-padding-top: 84px; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font: 16px/1.55 var(--font);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    button { font: inherit; }
+    button:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+
+    .language-bar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      justify-content: center;
+      gap: 7px;
+      padding: calc(9px + env(safe-area-inset-top, 0px)) 12px 9px;
+      border-bottom: 1px solid var(--line);
+      background: var(--bg);
+      background: color-mix(in srgb, var(--bg) 94%, transparent);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .language-button {
+      min-height: 38px;
+      padding: 6px 14px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: transparent;
+      color: var(--fg);
+      font-size: 14px;
+      line-height: 1;
+      cursor: pointer;
+      transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+    }
+    .language-button[aria-pressed="true"] {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: #fffaf2;
+      font-weight: 700;
+    }
+    @media (prefers-color-scheme: dark) {
+      .language-button[aria-pressed="true"] { color: #1f1a16; }
+    }
+
+    .page-shell {
+      width: min(100%, 760px);
+      margin: 0 auto;
+      padding: 30px 20px calc(30px + env(safe-area-inset-bottom, 0px));
+    }
+    .hero {
+      position: relative;
+      padding: 4px 0 24px;
+      border-bottom: 1px solid var(--line);
+    }
+    .hero-kicker {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 13px;
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 750;
+      letter-spacing: .24em;
+      text-transform: uppercase;
+    }
+    .hero-kicker::before {
+      width: 24px;
+      height: 2px;
+      background: var(--accent);
+      content: "";
+    }
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+    .brand-seal {
+      display: grid;
+      flex: 0 0 42px;
+      width: 42px;
+      height: 42px;
+      place-items: center;
+      border: 1.5px solid var(--accent);
+      border-radius: 50%;
+      color: var(--accent);
+      font-family: var(--font);
+      font-size: 21px;
+      font-weight: 800;
+      line-height: 1;
+      transform: rotate(-7deg);
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(25px, 6vw, 34px);
+      font-weight: 780;
+      letter-spacing: .035em;
+      line-height: 1.25;
+    }
+    .price-note {
+      max-width: 660px;
+      margin: 13px 0 0 55px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+    .hero-rule {
+      display: flex;
+      gap: 5px;
+      margin: 22px 0 0;
+    }
+    .hero-rule span:first-child { width: 46px; background: var(--accent); }
+    .hero-rule span:last-child { flex: 1; background: var(--line); }
+    .hero-rule span { height: 2px; }
+
+    main { padding-top: 4px; }
+    .menu-section { margin-top: 27px; }
+    .section-heading {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 0 0 3px;
+      padding: 4px 0 8px;
+      border-bottom: 3px solid var(--accent);
+      color: var(--accent);
+      font-size: 20px;
+      font-weight: 760;
+      line-height: 1.3;
+    }
+    .price-heading {
+      display: flex;
+      flex: 0 0 auto;
+      justify-content: flex-end;
+      gap: 0;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .price-heading span { width: 66px; text-align: right; }
+    .price-heading.single { width: 66px; }
+    .item-list { margin: 0; padding: 0; list-style: none; }
+    .menu-item {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 66px;
+      align-items: center;
+      gap: 9px;
+      min-height: 57px;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .menu-item.sized { grid-template-columns: minmax(0, 1fr) 132px; }
+    .item-name {
+      display: block;
+      overflow-wrap: anywhere;
+      font-size: 17px;
+      font-weight: 650;
+      line-height: 1.4;
+    }
+    .item-translation {
+      margin: 2px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.4;
+    }
+    .prices {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0;
+      font-size: 17px;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .prices span { width: 66px; text-align: right; }
+    .prices.single { width: 66px; }
+    .menu-note {
+      margin: 30px 0 0;
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.75;
+    }
+    .note-label {
+      display: block;
+      margin: 0 0 3px;
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 750;
+      letter-spacing: .12em;
+    }
+    .menu-note p { margin: 0; }
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      clip-path: inset(50%);
+    }
+
+    @media (min-width: 700px) {
+      .page-shell { padding-top: 38px; }
+      .section-heading { font-size: 21px; }
+      .menu-section { margin-top: 32px; }
+    }
+    @media (max-width: 360px) {
+      .language-bar { gap: 5px; padding-right: 8px; padding-left: 8px; }
+      .language-button { padding-right: 10px; padding-left: 10px; font-size: 13px; }
+      .page-shell { padding-right: 15px; padding-left: 15px; }
+      .menu-item { gap: 5px; }
+      .menu-item.sized { grid-template-columns: minmax(0, 1fr) 124px; }
+      .menu-item.sized .prices span, .price-heading span { width: 62px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="language-bar" id="language-bar" aria-label="Language"></nav>
+  <div class="page-shell">
+    <header class="hero">
+      <p class="hero-kicker">MENU</p>
+      <div class="brand-lockup">
+        <span class="brand-seal" aria-hidden="true">老</span>
+        <h1 id="store-name"></h1>
+      </div>
+      <p class="price-note" id="price-note"></p>
+      <div class="hero-rule" aria-hidden="true"><span></span><span></span></div>
+    </header>
+    <main id="menu" aria-live="polite"></main>
+    <footer class="menu-note" id="noodle-note">
+      <span class="note-label" id="note-label"></span>
+      <p id="note-text"></p>
+    </footer>
+  </div>
+  <script>
+    // 網站讀取已發布的三個分頁 CSV；若載入失敗，使用內建備援菜單。
+    const CSV_URLS = {
+      menu: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQpwH9-cLBwjrSUcFUjV4Q4SdegJ7OJyk9Erd6MwA3egXfmaENN0gl-lt-6DOsYUw/pub?gid=836596587&single=true&output=csv",
+      categories: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQpwH9-cLBwjrSUcFUjV4Q4SdegJ7OJyk9Erd6MwA3egXfmaENN0gl-lt-6DOsYUw/pub?gid=846677055&single=true&output=csv",
+      settings: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQpwH9-cLBwjrSUcFUjV4Q4SdegJ7OJyk9Erd6MwA3egXfmaENN0gl-lt-6DOsYUw/pub?gid=642234272&single=true&output=csv"
+    };
+
+    // 備援資料由使用者提供的 Excel 活頁簿產生，網路讀取失敗時仍顯示完整菜單。
+    const FALLBACK_ROWS = {"menu":[["湯麵類","蕃茄牛肉麵","Tomato Beef Noodle Soup","トマト牛肉麺","토마토 소고기 국수",140,110,"Y"],["湯麵類","紅燒牛肉麵","Taiwanese Braised Beef Noodle Soup","台湾風牛肉煮込み麺","대만식 홍샤오 소고기 국수",140,110,"Y"],["湯麵類","紅燒牛筋麵","Taiwanese Braised Beef Tendon Noodle Soup","台湾風牛すじ煮込み麺","대만식 홍샤오 소힘줄 국수",190,160,"Y"],["湯麵類","紅燒牛雜麵","Taiwanese Braised Beef Offal Noodle Soup","台湾風牛もつ煮込み麺","대만식 홍샤오 소내장 국수",160,130,"Y"],["湯麵類","紅燒半筋肉麵","Taiwanese Braised Beef & Tendon Noodle Soup","台湾風牛肉と牛すじの煮込み麺","대만식 홍샤오 소고기와 소힘줄 국수",170,140,"Y"],["湯麵類","牛湯餛飩麵","Wonton Noodles in Beef Broth","牛だしワンタン麺","소고기 육수 완탕면",120,90,"Y"],["湯麵類","清燉牛雜麵","Clear Beef Offal Noodle Soup","牛もつの清湯麺","맑은 소내장 국수",160,130,"Y"],["湯麵類","紅燒三合一麵","Taiwanese Braised Beef, Tendon & Honeycomb Tripe Noodle Soup","台湾風牛肉・牛すじ・ハチノス煮込み麺","대만식 홍샤오 소고기·소힘줄·벌집양 국수",200,170,"Y"],["湯麵類","牛湯麵","Beef Broth Noodle Soup","牛だし麺","소고기 육수 국수",100,70,"Y"],["湯麵類","蕃茄蔬菜麵","Tomato Vegetable Noodle Soup","トマト野菜麺","토마토 채소 국수",100,70,"Y"],["湯麵類","餛飩麵","Wonton Noodle Soup","ワンタン麺","완탕 국수",100,70,"Y"],["乾麵類","牛肉乾麵","Beef Tossed Noodles","汁なし牛肉麺","소고기 국물 없는 면",140,110,"Y"],["乾麵類","牛筋乾麵","Beef Tendon Tossed Noodles","汁なし牛すじ麺","소힘줄 국물 없는 면",190,160,"Y"],["乾麵類","牛雜乾麵","Beef Offal Tossed Noodles","汁なし牛もつ麺","소내장 국물 없는 면",160,130,"Y"],["乾麵類","半筋肉乾麵","Beef & Tendon Tossed Noodles","汁なし牛肉と牛すじ麺","소고기·소힘줄 국물 없는 면",170,140,"Y"],["乾麵類","三合一乾麵","Beef, Tendon & Honeycomb Tripe Tossed Noodles","汁なし牛肉・牛すじ・ハチノス麺","소고기·소힘줄·벌집양 국물 없는 면",200,170,"Y"],["乾麵類","紅麴乾拌麵","Red Yeast Rice Sauce Tossed Noodles","紅麹ソース和え麺","홍국 소스 국물 없는 면",80,50,"Y"],["乾麵類","乾拌麵","Tossed Noodles","和え麺","기본 국물 없는 면",75,45,"Y"],["乾麵類","麻醬麵","Sesame Paste Noodles","ごまだれ麺","참깨소스 국수",75,45,"Y"],["湯類","紅燒牛肉湯","Taiwanese Braised Beef Soup","台湾風牛肉煮込みスープ","대만식 홍샤오 소고기탕",110,null,"Y"],["湯類","紅燒牛筋湯","Taiwanese Braised Beef Tendon Soup","台湾風牛すじ煮込みスープ","대만식 홍샤오 소힘줄탕",160,null,"Y"],["湯類","紅燒半筋肉湯","Taiwanese Braised Beef & Tendon Soup","台湾風牛肉と牛すじの煮込みスープ","대만식 홍샤오 소고기와 소힘줄탕",140,null,"Y"],["湯類","紅燒牛雜湯","Taiwanese Braised Beef Offal Soup","台湾風牛もつ煮込みスープ","대만식 홍샤오 소내장탕",130,null,"Y"],["湯類","清燉牛雜湯","Clear Beef Offal Soup","牛もつ清湯スープ","맑은 소내장탕",130,null,"Y"],["湯類","牛湯餛飩","Wontons in Beef Broth","牛だしワンタン","소고기 육수 완탕",60,null,"Y"],["湯類","餛飩湯","Wonton Soup","ワンタンスープ","완탕국",45,null,"Y"],["湯類","青菜湯","Vegetable Soup","青菜スープ","채소탕",30,null,"Y"],["其他類","牛湯餃","Dumplings in Beef Broth","牛スープ水餃子","소고기 육수 물만두",95,null,"Y"],["其他類","水餃 10 粒","Boiled Dumplings (10 pcs)","水餃子(10個)","물만두 (10개)",60,null,"Y"],["其他類","紅油炒手","Wontons in Chili Oil","ワンタンのラー油がけ","고추기름 완탕",55,null,"Y"],["其他類","燙青菜","Blanched Greens","ゆで青菜","데친 채소",30,null,"Y"],["其他類","滷蛋","Taiwanese Braised Egg","台湾風煮卵","대만식 간장 달걀조림",15,null,"Y"],["其他類","小豆干","Small Dried Tofu","小サイズの豆腐干","작은 건두부",20,null,"Y"],["其他類","蘭花干","Flower-Cut Dried Tofu","花形に切った豆腐干","꽃 모양으로 칼집 낸 건두부",25,null,"Y"],["其他類","大豆干","Large Dried Tofu","大サイズの豆腐干","큰 건두부",25,null,"Y"],["其他類","海帶","Kelp","昆布","다시마",20,null,"Y"],["其他類","素雞","Vegetarian Chicken (Tofu-Skin Roll)","素雞（豆皮ロール）","쑤지 (두부피 말이)",25,null,"Y"],["其他類","豬頭皮","Pork Head Skin","豚の頭の皮","돼지머리 껍질",30,null,"Y"],["其他類","小黃瓜","Cucumber","きゅうり","오이",30,null,"Y"],["其他類","涼拌花生","Seasoned Peanuts","味付けピーナッツ","양념 땅콩",30,null,"Y"],["其他類","皮蛋豆腐","Century Egg with Tofu","ピータン豆腐","피단 두부",40,null,"Y"],["其他類","牛腱","Beef Shank","牛すね肉","소 사태",80,null,"Y"],["其他類","牛腸","Beef Intestine","牛の腸","소의 창자",80,null,"Y"],["其他類","牛肚","Honeycomb Tripe","ハチノス","벌집양",80,null,"Y"],["其他類","牛筋","Beef Tendon","牛すじ","소 힘줄",100,null,"Y"]],"categories":[["湯麵類","Noodle Soups","汁あり麺類","국물 면류","Y"],["乾麵類","Dry Noodles","汁なし麺類","국물 없는 면류","Y"],["湯類","Soups","スープ","국물류","N"],["其他類","Side Dishes","サイドメニュー","곁들임 메뉴","N"]],"settings":[["店名","北投老又新牛肉麵","Beitou Lao You Xin Beef Noodles","北投老又新牛肉麺","베이터우 라오유신 소고기 국수"],["價格說明(副標題)","價格單位:新台幣 (NT$),實際價格以現場為準","Prices are in NT$ and subject to change.","価格は台湾ドル（NT$）です。実際の価格は店頭でご確認ください。","가격은 대만 달러(NT$)이며, 실제 가격은 매장에서 확인해 주세요."],["麵條備註","麵條可選:冬粉、細拉麵、中條陽春麵、寬條家常麵","Noodle choices: glass noodles, thin hand-pulled noodles, medium plain noodles, wide home-style noodles","麺は春雨・細麺・中太の陽春麺・幅広の家常麺から選べます","면은 당면, 가는 수타면, 중간 굵기 양춘면, 넓은 가정식 면 중 선택할 수 있습니다"]]};
+    const LANGS = ["zh-Hant", "en", "ja", "ko"];
+    const LANG_NAMES = ["中文", "English", "日本語", "한국어"];
+    const UNIT_NAMES = [["大", "小"], ["Large", "Small"], ["大", "小"], ["대", "소"]];
+    const NOTE_LABELS = ["麵條選擇", "Noodle choices", "麺の種類", "면 선택"];
+    const $ = (id) => document.getElementById(id);
+
+    function text(value) {
+      return value == null ? "" : String(value).trim();
+    }
+
+    // 依 CSV 標準逐字解析，支援雙引號、跳脫引號、逗號及欄位內換行。
+    function parseCsv(source) {
+      const input = String(source || "").replace(/^\uFEFF/, "");
+      const rows = [];
+      let row = [];
+      let field = "";
+      let quoted = false;
+
+      for (let i = 0; i < input.length; i += 1) {
+        const char = input[i];
+        if (quoted) {
+          if (char === '"' && input[i + 1] === '"') {
+            field += '"';
+            i += 1;
+          } else if (char === '"') {
+            quoted = false;
+          } else {
+            field += char;
+          }
+        } else if (char === '"' && field === "") {
+          quoted = true;
+        } else if (char === ",") {
+          row.push(field);
+          field = "";
+        } else if (char === "\n" || char === "\r") {
+          row.push(field);
+          if (row.some((cell) => text(cell) !== "")) rows.push(row);
+          row = [];
+          field = "";
+          if (char === "\r" && input[i + 1] === "\n") i += 1;
+        } else {
+          field += char;
+        }
+      }
+      row.push(field);
+      if (row.some((cell) => text(cell) !== "")) rows.push(row);
+      return rows;
+    }
+
+    function makeData(menuRows, categoryRows, settingsRows) {
+      const categories = categoryRows
+        .filter((row) => text(row[0]))
+        .map((row) => ({
+          names: [0, 1, 2, 3].map((index) => text(row[index])),
+          hasSizes: text(row[4]).toUpperCase() === "Y"
+        }));
+      const items = menuRows
+        .filter((row) => {
+          const price = text(row[5]);
+          return text(row[7]).toUpperCase() !== "N" && text(row[1]) !== "" && price !== "";
+        })
+        .map((row) => ({
+          category: text(row[0]),
+          names: [1, 2, 3, 4].map((index) => text(row[index])),
+          largePrice: text(row[5]),
+          smallPrice: text(row[6])
+        }));
+      const readSetting = (index) => {
+        const row = settingsRows[index] || [];
+        return [1, 2, 3, 4].map((column) => text(row[column]));
+      };
+      return {
+        categories,
+        items,
+        storeName: readSetting(0),
+        priceNote: readSetting(1),
+        noodleNote: readSetting(2)
+      };
+    }
+
+    const fallbackData = makeData(FALLBACK_ROWS.menu, FALLBACK_ROWS.categories, FALLBACK_ROWS.settings);
+    let currentData = fallbackData;
+
+    function detectLanguage() {
+      try {
+        const stored = localStorage.getItem("laoyouxin-language");
+        if (stored !== null) {
+          const index = Number(stored);
+          if (Number.isInteger(index) && index >= 0 && index < LANGS.length) return index;
+        }
+      } catch (_) {
+        // 瀏覽器停用儲存功能時，改用瀏覽器語言。
+      }
+      const browserLanguage = (navigator.language || "").toLowerCase();
+      if (browserLanguage.startsWith("zh")) return 0;
+      if (browserLanguage.startsWith("ja")) return 2;
+      if (browserLanguage.startsWith("ko")) return 3;
+      return 1;
+    }
+
+    let selectedLanguage = detectLanguage();
+
+    function createElement(tag, className, value) {
+      const element = document.createElement(tag);
+      if (className) element.className = className;
+      if (value != null) element.textContent = value;
+      return element;
+    }
+
+    function renderLanguageButtons() {
+      const bar = $("language-bar");
+      bar.replaceChildren();
+      LANG_NAMES.forEach((name, index) => {
+        const button = createElement("button", "language-button", name);
+        button.type = "button";
+        button.setAttribute("aria-pressed", index === selectedLanguage ? "true" : "false");
+        button.addEventListener("click", () => {
+          selectedLanguage = index;
+          try {
+            localStorage.setItem("laoyouxin-language", String(index));
+          } catch (_) {
+            // 不支援 localStorage 時仍可在目前頁面切換語言。
+          }
+          render();
+        });
+        bar.append(button);
+      });
+    }
+
+    function renderMenu() {
+      const language = selectedLanguage;
+      const root = $("menu");
+      root.replaceChildren();
+      currentData.categories.forEach((category) => {
+        const section = createElement("section", "menu-section");
+        const heading = createElement("h2", "section-heading");
+        const title = createElement("span", "section-title", category.names[language] || category.names[0]);
+        heading.append(title);
+        if (category.hasSizes) {
+          const units = createElement("span", "price-heading");
+          UNIT_NAMES[language].forEach((unit) => units.append(createElement("span", "", unit)));
+          heading.append(units);
+        } else {
+          heading.append(createElement("span", "price-heading single"));
+        }
+        section.append(heading);
+
+        const list = createElement("ul", "item-list");
+        currentData.items
+          .filter((item) => item.category === category.names[0] && item.names[0] && item.largePrice !== "")
+          .forEach((item) => {
+            const row = createElement("li", category.hasSizes ? "menu-item sized" : "menu-item");
+            const copy = createElement("div", "item-copy");
+            copy.append(createElement("strong", "item-name", item.names[0]));
+            if (language !== 0 && item.names[language]) {
+              copy.append(createElement("p", "item-translation", item.names[language]));
+            }
+            row.append(copy);
+            if (category.hasSizes) {
+              const prices = createElement("div", "prices");
+              prices.append(createElement("span", "", item.largePrice));
+              prices.append(createElement("span", "", item.smallPrice));
+              row.append(prices);
+            } else {
+              row.append(createElement("div", "prices single", item.largePrice));
+            }
+            list.append(row);
+          });
+        section.append(list);
+        root.append(section);
+      });
+    }
+
+    function render() {
+      document.documentElement.lang = LANGS[selectedLanguage];
+      $("store-name").textContent = currentData.storeName[selectedLanguage] || currentData.storeName[0] || "北投老又新牛肉麵";
+      $("price-note").textContent = currentData.priceNote[selectedLanguage] || currentData.priceNote[0] || "";
+      $("note-label").textContent = NOTE_LABELS[selectedLanguage];
+      $("note-text").textContent = currentData.noodleNote[selectedLanguage] || currentData.noodleNote[0] || "";
+      renderLanguageButtons();
+      renderMenu();
+    }
+
+    function withCacheBuster(rawUrl) {
+      const url = new URL(rawUrl, window.location.href);
+      url.searchParams.set("_", String(Date.now()));
+      return url.href;
+    }
+
+    async function fetchCsv(rawUrl) {
+      const controller = new AbortController();
+      const timer = window.setTimeout(() => controller.abort(), 12000);
+      try {
+        const response = await fetch(withCacheBuster(rawUrl), { cache: "no-store", signal: controller.signal });
+        if (!response.ok) throw new Error("CSV request failed");
+        const rows = parseCsv(await response.text());
+        if (rows.length < 2) throw new Error("CSV has no data rows");
+        return rows.slice(1);
+      } finally {
+        window.clearTimeout(timer);
+      }
+    }
+
+    async function refreshFromSheets() {
+      if (!Object.values(CSV_URLS).every((url) => text(url))) return;
+      try {
+        const [menuRows, categoryRows, settingsRows] = await Promise.all([
+          fetchCsv(CSV_URLS.menu),
+          fetchCsv(CSV_URLS.categories),
+          fetchCsv(CSV_URLS.settings)
+        ]);
+        const latest = makeData(menuRows, categoryRows, settingsRows);
+        if (latest.categories.length === 0 || latest.items.length === 0) throw new Error("CSV data is incomplete");
+        currentData = latest;
+        render();
+      } catch (_) {
+        // 讀取失敗時保留已先顯示的 Excel 備用資料，不打擾客人。
+      }
+    }
+
+    // 先立即顯示備用菜單，再於背景更新已發布的試算表資料。
+    render();
+    refreshFromSheets();
+  </script>
+</body>
+</html>
